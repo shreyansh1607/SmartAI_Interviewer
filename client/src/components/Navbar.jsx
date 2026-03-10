@@ -1,11 +1,11 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { motion } from "motion/react"
-import { BsRobot, BsCoin } from "react-icons/bs";
+import { BsRobot, BsCurrencyRupee } from "react-icons/bs";
 import { HiOutlineLogout } from "react-icons/hi";
 import { FaUserAstronaut } from "react-icons/fa";
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { ServerUrl } from '../App';
 import { setUserData } from '../redux/userSlice';
@@ -36,13 +36,20 @@ function Navbar() {
         initial={{opacity:0 , y:-40}}
         animate={{opacity:1 , y:0}}
         transition={{duration: 0.3}}
-        className='w-full max-w-6xl bg-white rounded-[24px] shadow-sm border border-gray-200 px-8 py-4 flex justify-between items-center relative'>
-            <div className='flex items-center gap-3 cursor-pointer'>
-                <div className='bg-black text-white p-2 rounded-lg'>
-                    <BsRobot size={18}/>
-
+        className='w-full max-w-6xl bg-white/90 backdrop-blur-md rounded-[24px] shadow-sm border border-gray-200/60 px-8 py-4 flex justify-between items-center relative'>
+            <div className='flex items-center gap-3 cursor-pointer' onClick={() => navigate("/")}>
+                <div className='p-1 rounded-lg flex items-center justify-center bg-white shadow-sm border border-gray-100'>
+                    <img src="/logo.png" alt="SmartAI Logo" className="w-8 h-8 object-contain" />
                 </div>
-                <h1 className='font-semibold hidden md:block text-lg'>InterviewIQ.AI</h1>
+                <h1 className='font-semibold hidden xl:block text-lg bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent'>SmartAI Interviewer</h1>
+            </div>
+
+            <div className='hidden lg:flex items-center gap-8 px-8 py-2.5 bg-gray-50/80 rounded-full border border-gray-100 shadow-inner'>
+                <Link to="/" className='text-sm font-medium text-gray-600 hover:text-black transition-colors'>Home</Link>
+                <Link to="/history" className='text-sm font-medium text-gray-600 hover:text-black transition-colors'>Dashboard</Link>
+                <Link to="/pricing" className='text-sm font-medium text-gray-600 hover:text-black transition-colors'>Pricing</Link>
+                <Link to="/about" className='text-sm font-medium text-gray-600 hover:text-black transition-colors'>About Us</Link>
+                <Link to="/contact" className='text-sm font-medium text-gray-600 hover:text-black transition-colors'>Contact</Link>
             </div>
 
             <div className='flex items-center gap-6  relative'>
@@ -55,7 +62,7 @@ function Navbar() {
                         setShowCreditPopup(!showCreditPopup);
                         setShowUserPopup(false)
                     }} className='flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full text-md hover:bg-gray-200 transition'>
-                        <BsCoin size={20}/>
+                        <BsCurrencyRupee size={20}/>
                         {userData?.credits || 0}
                     </button>
 
@@ -77,7 +84,7 @@ function Navbar() {
                         }
                         setShowUserPopup(!showUserPopup);
                         setShowCreditPopup(false)
-                    }} className='w-9 h-9 bg-black text-white rounded-full flex items-center justify-center font-semibold'>
+                    }} className='w-9 h-9 bg-gradient-to-br from-emerald-500 to-teal-500 text-white rounded-full flex items-center justify-center font-semibold shadow-md hover:shadow-lg transition-all'>
                         {userData ? userData?.name.slice(0,1).toUpperCase() : <FaUserAstronaut size={16}/>}
                         
                     </button>

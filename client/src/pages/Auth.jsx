@@ -44,11 +44,10 @@ function Auth({isModel = false}) {
         bg-white shadow-2xl border border-gray-200
       `}>
             <div className='flex items-center justify-center gap-3 mb-6'>
-                <div className='bg-black text-white p-2 rounded-lg'>
-                    <BsRobot size={18}/>
-
+                <div className='p-2 rounded-xl flex items-center justify-center bg-white shadow-sm border border-gray-100 mb-2'>
+                    <img src="/logo.png" alt="SmartAI Logo" className="w-12 h-12 object-contain" />
                 </div>
-                <h2 className='font-semibold text-lg'>InterviewIQ.AI</h2>
+                <h2 className='font-semibold text-lg'>SmartAI Interviewer</h2>
             </div>
 
             <h1 className='text-2xl md:text-3xl font-semibold text-center leading-snug mb-4'>
